@@ -56,6 +56,8 @@ The normal library uses `var/library`. The CLI also accepts `--data DIRECTORY` b
 
 ## Private network pilot
 
+Follow the [pilot checklist](pilot.md) and record the route, content rights and second-device results.
+
 Default binding is loopback. With explicit authorization on a trusted, isolated private LAN, use `python -m backend serve --lan-address PRIVATE_INTERFACE_IPV4` and the selected port. Operator HTTP controls are disabled in this mode. Plain HTTP shares library content with reachable peers. Never forward the service to the public internet. Do not use a public or shared guest network.
 
 Under WSL NAT, a phone cannot generally use the guest's address or the Windows loopback URL. Review [the phone test plan](../architecture/environment.md) with the network owner before choosing a narrow interface-specific forwarding rule or mirrored networking. No firewall or network changes were made here. Verify on a physical phone, record the actual route and remove any temporary access after the session. Browser installation, service workers, TLS termination and a native Windows engine are outside this pilot.

@@ -8,6 +8,8 @@ A class needs a video and tomorrow's worksheet. The connection might last five m
 
 ## Run the local demo
 
+For an authorized physical-device trial, use the [pilot checklist](docs/deployment/pilot.md) and run the read-only `python -m scripts.pilot_preflight` check on the host.
+
 On the prepared Windows laptop open PowerShell at the repository root.
 
 ```powershell
