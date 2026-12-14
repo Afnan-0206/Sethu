@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Stable broadband",
+    "rate": 500000,
+    "availability": 1,
+    "users": 50,
+    "budget": 20000000,
+    "window": 0
+  },
+  {
+    "name": "Slow uplink",
+    "rate": 64000,
+    "availability": 1,
+    "users": 25,
+    "budget": 5000000,
+    "window": 0
+  },
+  {
+    "name": "Ten-minute windows",
+    "rate": 125000,
+    "availability": 0.1666667,
+    "users": 50,
+    "budget": 20000000,
+    "window": 600
+  },
+  {
+    "name": "Unreliable link",
+    "rate": 625000,
+    "availability": 0.55,
+    "users": 100,
+    "budget": 10000000,
+    "window": 0
+  },
+  {
+    "name": "Exam rush",
+    "rate": 160000,
+    "availability": 0.6,
+    "users": 100,
+    "budget": 18000000,
+    "window": 0
+  },
+  {
+    "name": "Small cache",
+    "rate": 240000,
+    "availability": 0.8,
+    "users": 50,
+    "budget": 4000000,
+    "window": 0
+  },
+  {
+    "name": "Brief windows",
+    "rate": 160000,
+    "availability": 0.35,
+    "users": 30,
+    "budget": 10000000,
+    "window": 60
+  },
+  {
+    "name": "Shifting topics",
+    "rate": 90000,
+    "availability": 0.7,
+    "users": 35,
+    "budget": 9000000,
+    "window": 0
+  },
+  {
+    "name": "Tight deadlines",
+    "rate": 80000,
+    "availability": 0.5,
+    "users": 25,
+    "budget": 7000000,
+    "window": 0
+  },
+  {
+    "name": "Large files",
+    "rate": 300000,
+    "availability": 0.8,
+    "users": 40,
+    "budget": 14000000,
+    "window": 0
+  }
+]
