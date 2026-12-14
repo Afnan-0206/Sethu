@@ -1,0 +1,26 @@
+name: Check SETHU
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libcurl4-openssl-dev libssl-dev
+      - run: python -m venv .venv && .venv/bin/python -m pip install -r requirements-research.txt
+      - run: bash scripts/check.sh
+      - run: npm ci --prefix frontend && npm run build --prefix frontend
+      - name: Test loopback demo in Chrome
+        run: |
+          bash scripts/demo.sh &
+          demo=$!
+          trap 'kill "$demo"' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8787/api/v1/health
+          SETHU_TEST_TRANSFER=1 npm test --prefix frontend
