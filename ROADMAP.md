@@ -19,6 +19,8 @@ Added a ninth scheduler, paired validation on 625 shared inputs, a host-only rep
 
 The [pilot preflight](scripts/pilot_preflight.py) and [physical-device procedure](docs/deployment/pilot.md) are available. Actual second-device access and volunteer feedback remain unverified.
 
+Offline backup, archive verification and restore into a new directory are implemented in [scripts/backup.py](scripts/backup.py). A clean deployment and power-cut recovery remain to be tested.
+
 1. Verify the physical LAN path on a permitted private network and record a fresh phone fetch with the fixture down. Preserve the distinction between origin loss and host loss.
 2. Extend the wrong-validator and torn-checkpoint cases with unresponsive origins, filesystem exhaustion and power-cut durability. Measure true wire bytes outside regular operation only on controlled fixtures.
 3. Freeze a revised fairness quota and test on unseen seeds across both low-duplication and bursty traces. Keep the simpler default until a consistent improvement is demonstrated.

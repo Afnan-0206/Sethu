@@ -1,5 +1,9 @@
 # Session handoff • 2026-12-14
 
+## 2026-12-15 update
+
+The repository now tracks `origin/main` on GitHub. Added a read-only pilot preflight and physical-device guide in commit `91f7a4a`. Added an offline archive tool that refuses an active coordinator lock, records SHA-256 for each file, verifies the archive and restores only into a new path. Two targeted backup tests passed. The full Python suite passed with 36 tests and one dependency deprecation warning. Ruff checks passed. A real phone, authorized network and volunteers have not been tested. Review Git status before sharing.
+
 **Status** — SETHU 0.3.0 local pilot candidate. The student requested accelerated implementation of the 30-day plan. [Review units](docs/learning-journal/README.md) record work and the remaining assessments. No 30-day attendance, real-user pilot or public release has been claimed.
 
 ## Resume

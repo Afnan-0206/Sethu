@@ -4,7 +4,7 @@ Use a supervised session on an authorized private network with approved learning
 
 ## Before the session
 
-1. Stop SETHU and back up the complete `var/library` directory. Verify source rights, attribution, length and expected SHA-256. Keep demo files separate.
+1. Stop SETHU and run `python -m scripts.backup create var/library var/pilot-backup.tar.gz`, then `python -m scripts.backup verify var/pilot-backup.tar.gz`. The archive excludes the rotating operator token. Store it privately. Test recovery into a new directory with `python -m scripts.backup restore var/pilot-backup.tar.gz var/restore-check`. Never restore over a live library. Verify source rights, attribution, length and expected SHA-256. Keep demo files separate.
 2. Build the Release engine and browser bundle, run the project checks, and record the commit ID. Run `python -m scripts.pilot_preflight --host PRIVATE_INTERFACE_IPV4` from Ubuntu. Fix failed checks. This command does not start a server.
 3. Inspect the Ubuntu and Windows interface addresses. WSL2 networking can block phone access to the guest. Record the private route and any narrow forwarding rule. Avoid public and guest networks.
 4. Start `python -m backend serve --lan-address PRIVATE_INTERFACE_IPV4`. Open `http://PRIVATE_INTERFACE_IPV4:8787/api/v1/health` from a physical phone. Check the version and database status.
