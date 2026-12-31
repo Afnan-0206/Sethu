@@ -6,6 +6,18 @@ A class needs a video and tomorrow's worksheet. The connection might last five m
 
 ![The SETHU browser library using generated local demo resources](docs/library.png)
 
+## Explore the library
+
+| What you want to do | Where to start |
+| --- | --- |
+| Find an approved resource | Search the library and inspect whether it is ready locally or on request |
+| Request a download | Pick a resource, track the queue and open it after verification |
+| Read during upstream loss | Open an already cached resource while the library host remains available |
+| Compare scheduling approaches | Use the Experiments lab and export synthetic replay results |
+| Prepare for an authorized pilot | Read the deployment checklist and run the read-only preflight |
+
+Start with the generated demo resources. No public server, physical-device pilot or field outcome has been verified. Internet loss and loss of the host/local Wi-Fi are different events; an offline resource still needs an available host.
+
 ## Run the local demo
 
 For an authorized physical-device trial, use the [pilot checklist](docs/deployment/pilot.md) and run the read-only `python -m scripts.pilot_preflight` check on the host.
