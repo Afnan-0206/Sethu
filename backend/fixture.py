@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 class Origin:
     def __init__(self, files: dict[str, bytes], delay: float = 0):
         self.mode = "normal"
+        self.release_stall = threading.Event()
         self.delay = delay
         self.hits: list[tuple[str, str | None]] = []
         self.files = files
@@ -27,6 +28,9 @@ class Origin:
                     del owner.hits[:500]
                 if data is None or mode == "down":
                     return self.send_error(503 if mode == "down" else 404)
+                # A bounded unresponsive fixture; tests release it explicitly.
+                if mode == "stall" and not owner.release_stall.wait(10):
+                    return self.send_error(503)
                 etag = '"' + hashlib.sha256(data).hexdigest() + '"'
                 if mode == "changed":
                     etag = '"new"'
@@ -67,6 +71,7 @@ class Origin:
         self.thread.start()
 
     def close(self):
+        self.release_stall.set()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join()
