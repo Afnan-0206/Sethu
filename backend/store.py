@@ -3,6 +3,7 @@
 import fcntl
 import hashlib
 import json
+import os
 import re
 import secrets
 import shutil
@@ -66,8 +67,14 @@ class Store:
         self.config = DEFAULTS | (json.loads(row[0]) if row else {})
         self.readers = Counter()
         self.accesses = {}
-        self.recover()
-        self.prune()
+        try:
+            self.recover()
+            self.prune()
+        except BaseException:
+            # Failed startup must not retain the coordinator lease in this process.
+            self.db.close()
+            self.lock.close()
+            raise
 
     def close(self):
         self.flush_accesses()
@@ -129,10 +136,29 @@ class Store:
             )
             self.sql("delete from samples where at<?", (cutoff,))
 
+    def await_worker_release(self, key):
+        """Reconcile only after a dying previous worker releases its file lease."""
+        path = self.path(key, ".lock")
+        if not path.exists():
+            return
+        with os.fdopen(os.open(path, os.O_RDWR | os.O_NOFOLLOW), "rb") as lease:
+            deadline = time.monotonic() + 5
+            while True:
+                try:
+                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    return
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError(
+                            "Previous transfer still holds its object lease"
+                        )
+                    time.sleep(0.02)
+
     def recover(self):
         with self.db:
             for r in self.rows("select * from resources"):
                 k = r["id"]
+                self.await_worker_release(k)
                 blob = self.path(k)
                 part = self.path(k, ".part")
                 if (
@@ -212,8 +238,12 @@ class Store:
         )
 
     def publish(self, key):
+        part = self.path(key, ".part")
+        size = self.get(key)["size"]
+        if not part.is_file() or part.stat().st_size != size or digest(part) != key:
+            raise ValueError("Cannot publish unverified object")
         with self.db:
-            self.path(key, ".part").replace(self.path(key))
+            part.replace(self.path(key))
             self.path(key, ".etag").unlink(missing_ok=True)
             self.path(key, ".chunks").unlink(missing_ok=True)
             self.finish(key)

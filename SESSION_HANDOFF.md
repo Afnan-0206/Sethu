@@ -1,5 +1,9 @@
 # Session handoff • 2026-12-14
 
+## 2027-01-01 controlled recovery update
+
+Added a [coordinator fault matrix and review exercise](docs/learning-journal/iteration-05.md): synthetic loopback process termination, lease release, storage-reservation failure, unvalidated publication rejection, retry and backup restoration. Release CTest 2/2, all 41 Python tests before the two final regressions, and the expanded focused recovery matrix 7/7 passed. Do not interpret this as a physical power-cut or LAN pilot. The default scheduler and previous experiment artifacts are unchanged.
+
 ## 2026-12-15 update
 
 The repository now tracks `origin/main` on GitHub. Added a read-only pilot preflight and physical-device guide in commit `91f7a4a`. Added an offline archive tool that refuses an active coordinator lock, records SHA-256 for each file, verifies the archive and restores only into a new path. Two targeted backup tests passed. The full Python suite passed with 36 tests and one dependency deprecation warning. Ruff checks passed. A real phone, authorized network and volunteers have not been tested. Review Git status before sharing.
